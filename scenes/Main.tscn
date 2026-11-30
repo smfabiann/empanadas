@@ -30,7 +30,6 @@
 [ext_resource type="Resource" path="res://resources/anomalies/cctv_night_entity.tres" id="26_cctv_night_entity"]
 [ext_resource type="Resource" path="res://resources/anomalies/cctv_patio_thief.tres" id="27_cctv_patio_thief"]
 [ext_resource type="Resource" path="res://resources/anomalies/cctv_shadow_companion.tres" id="28_cctv_shadow_companion"]
-[ext_resource type="Resource" path="res://resources/anomalies/glitch_sprite_anomaly.tres" id="29_glitch_sprite"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
 shader = ExtResource("6_sky_shader")
@@ -403,12 +402,12 @@ wait_time = 0.5
 
 [node name="NPCEventManager" type="Node" parent="." unique_id=1829471920]
 script = ExtResource("5_eventmanager")
-robber_trigger_served_count = 1
+robber_trigger_served_count = 2
 
 [node name="AnomaliesManagement" type="Node" parent="." unique_id=1987654321]
 script = ExtResource("9_anomalies_manager")
 random_anomaly_chance = 0.65
-registered_anomalies = Array[ExtResource("14_3p2gp")]([ExtResource("17_aware"), ExtResource("21_cctv_lurker"), ExtResource("22_cctv_intruder"), ExtResource("23_cctv_power"), ExtResource("26_cctv_night_entity"), ExtResource("27_cctv_patio_thief"), ExtResource("28_cctv_shadow_companion"), ExtResource("29_glitch_sprite")])
+registered_anomalies = Array[ExtResource("14_3p2gp")]([ExtResource("17_aware"), ExtResource("21_cctv_lurker"), ExtResource("22_cctv_intruder"), ExtResource("23_cctv_power"), ExtResource("26_cctv_night_entity"), ExtResource("27_cctv_patio_thief"), ExtResource("28_cctv_shadow_companion")])
 
 [node name="CCTVZones" type="Node3D" parent="." unique_id=1161441138]
 

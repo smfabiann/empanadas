@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://bd68vgrx6j52o"]
+
+[ext_resource type="Script" path="res://scripts/ui/NPCDialog3D.gd" id="1_dialog"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dialog"]
+viewport_path = NodePath("DialogViewport")
+
+[node name="NPCDialog3D" type="Node3D" unique_id=1597269084]
+script = ExtResource("1_dialog")
+
+[node name="DialogSprite" type="Sprite3D" parent="." unique_id=718594875]
+pixel_size = 0.0038
+billboard = 1
+no_depth_test = true
+render_priority = 2
+texture = SubResource("ViewportTexture_dialog")
+
+[node name="DialogViewport" type="SubViewport" parent="." unique_id=2141182284]
+transparent_bg = true
+size = Vector2i(600, 220)
+render_target_update_mode = 0
+
+[node name="Root" type="CenterContainer" parent="DialogViewport" unique_id=778564559]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="DialogViewport/Root" unique_id=1867014394]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogViewport/Root/PanelContainer" unique_id=821124382]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 10
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogViewport/Root/PanelContainer/MarginContainer" unique_id=1675262444]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="VoicePlayer" type="AudioStreamPlayer3D" parent="." unique_id=921303801]
+volume_db = -4.0
+unit_size = 3.0
+max_distance = 18.0
+max_polyphony = 3

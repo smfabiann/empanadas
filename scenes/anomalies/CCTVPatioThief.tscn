@@ -1,10 +1,21 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://d1qhqgjlt8bwv"]
 
 [ext_resource type="PackedScene" path="res://scenes/anomalies/AnomalyBase.tscn" id="1_base"]
-[ext_resource type="Script" path="res://scripts/anomalies/cctv/CCTVPatioThiefAnomaly.gd" id="2_script"]
+[ext_resource type="Script" uid="uid://bc1llgytqbr3q" path="res://scripts/anomalies/cctv/CCTVPatioThiefAnomaly.gd" id="2_script"]
+[ext_resource type="AudioStream" uid="uid://bwdkm1lcetdcy" path="res://assets/audio/locked_door.wav" id="3_ap27f"]
 
-[node name="CCTVPatioThief" instance=ExtResource("1_base")]
+[node name="CCTVPatioThief" unique_id=1891913476 instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+walk_speed = 1.1
+flee_speed = 3.8
+force_time = 4.0
+grace_time = 6.0
+steal_amount = 5000
+forcing_sound = ExtResource("3_ap27f")
+forcing_volume_db = -20.0
+forcing_max_distance = 8.0
+allowed_channels = []
+event_duration = 0.0
+debug_log = true
 anomaly_id = "cctv_patio_thief"
 auto_execute_on_ready = false
-event_duration = 0.0

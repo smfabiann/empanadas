@@ -20,6 +20,14 @@ extends CCTVEventAnomaly
 ## Plata que se lleva si logra entrar
 @export var steal_amount: int = 5000
 
+@export_group("Audio")
+## Sonido al forcejear la puerta trasera (si está vacío, usa SFXManager.play_drop)
+@export var forcing_sound: AudioStream
+## Volumen en dB del sonido de forcejeo
+@export_range(-40.0, 12.0, 0.5) var forcing_volume_db: float = 0.0
+## Distancia máxima en metros desde la puerta trasera donde se escucha el forcejeo
+@export var forcing_max_distance: float = 18.0
+
 enum Phase { APPROACH, FORCING, LURKING, ENTERING, ESCAPING, FLEEING, DONE }
 
 var phase: Phase = Phase.APPROACH
@@ -35,6 +43,7 @@ var _outside_point: Vector3
 var _inside_point: Vector3
 var _phase_time: float = 0.0
 var _bob: float = 0.0
+var _forcing_audio_player: AudioStreamPlayer3D = null
 
 
 func _init_anomaly(context: Dictionary = {}) -> void:
@@ -171,15 +180,17 @@ func _update_event(delta: float) -> void:
 					_set_phase(Phase.FORCING)
 					if door.has_method("jiggle"):
 						door.jiggle(force_time)
-					_play_sfx("play_drop")
+					_play_forcing_sound()
 					_hint("Se escucha forcejeo en la puerta de atrás... revisa la CAM 02 [A/D].")
 		Phase.FORCING:
 			face_point_flat(_silhouette, _inside_point)
 			_silhouette.position.y = -0.25  # agachado frente a la chapa
 			if is_door_open():
+				_stop_forcing_sound()
 				_silhouette.position.y = 0.0
 				_set_phase(Phase.LURKING)
 			elif _phase_time >= force_time:
+				_stop_forcing_sound()
 				_silhouette.position.y = 0.0
 				forced_door = true
 				if door.has_method("open"):
@@ -250,6 +261,26 @@ func _finish() -> void:
 func _play_sfx(method: String) -> void:
 	if typeof(SFXManager) != TYPE_NIL and SFXManager != null and SFXManager.has_method(method):
 		SFXManager.call(method)
+
+
+func _play_forcing_sound() -> void:
+	if forcing_sound == null:
+		_play_sfx("play_drop")
+		return
+	if _forcing_audio_player == null:
+		_forcing_audio_player = AudioStreamPlayer3D.new()
+		_forcing_audio_player.name = "ForcingAudioPlayer3D"
+		add_child(_forcing_audio_player)
+	_forcing_audio_player.stream = forcing_sound
+	_forcing_audio_player.volume_db = forcing_volume_db
+	_forcing_audio_player.max_distance = forcing_max_distance
+	_forcing_audio_player.global_position = _outside_point
+	_forcing_audio_player.play()
+
+
+func _stop_forcing_sound() -> void:
+	if _forcing_audio_player and is_instance_valid(_forcing_audio_player) and _forcing_audio_player.playing:
+		_forcing_audio_player.stop()
 
 
 func _hint(text: String) -> void:
