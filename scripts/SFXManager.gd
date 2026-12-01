@@ -57,9 +57,11 @@ var _pickup_last_time_ms: int = 0
 
 ## Reproductor dedicado al ambiente nocturno en loop (no usa el pool de efectos)
 var _ambience_player: AudioStreamPlayer = null
+var _ambience_should_play: bool = false
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i in POOL_SIZE:
 		var player := AudioStreamPlayer.new()
 		player.bus = "Master"
@@ -94,9 +96,23 @@ func play_moto_horn() -> void:
 	_play_sequence([466.2, 466.2, 587.3], 0.11)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		call_deferred("_recover_audio_on_focus")
+
+
+func _recover_audio_on_focus() -> void:
+	var devices := AudioServer.get_output_device_list()
+	if AudioServer.output_device != "Default" and not devices.has(AudioServer.output_device):
+		AudioServer.output_device = "Default"
+	if _ambience_should_play and _ambience_player != null and not _ambience_player.playing:
+		_ambience_player.play()
+
+
 ## Inicia el ambiente nocturno en loop.
 ## Usa `ambience_sound` si está asignado en el Inspector; si no, genera el ambiente procedural.
 func start_ambience(volume_db: float = INF) -> void:
+	_ambience_should_play = true
 	var target_volume := ambience_volume_db if is_inf(volume_db) else volume_db
 	var target_stream: AudioStream = ambience_sound if ambience_sound != null else _build_ambience_stream()
 	if target_stream is AudioStreamOggVorbis or target_stream is AudioStreamMP3:
@@ -113,6 +129,7 @@ func start_ambience(volume_db: float = INF) -> void:
 
 
 func stop_ambience() -> void:
+	_ambience_should_play = false
 	if _ambience_player and _ambience_player.playing:
 		_ambience_player.stop()
 

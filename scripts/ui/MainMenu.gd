@@ -20,6 +20,13 @@ extends Control
 @onready var options_menu: Control = %OptionsMenu
 
 var _music_player: AudioStreamPlayer = null
+var _music_should_play: bool = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		if _music_should_play and _music_player != null and not _music_player.playing:
+			_music_player.play()
 
 
 func _ready() -> void:
@@ -68,6 +75,7 @@ func _animate_entrance() -> void:
 func _start_menu_music() -> void:
 	if menu_music == null:
 		return
+	_music_should_play = true
 	if menu_music is AudioStreamOggVorbis or menu_music is AudioStreamMP3:
 		menu_music.loop = true
 	if _music_player == null:
@@ -82,6 +90,7 @@ func _start_menu_music() -> void:
 
 
 func _on_play() -> void:
+	_music_should_play = false
 	if _music_player and _music_player.playing:
 		_music_player.stop()
 	GameManager.reset_game()
