@@ -240,6 +240,9 @@ func _arrive_at_counter() -> void:
 
 	look_at(global_position + Vector3(0, 0, 1), Vector3.UP)
 
+	if SFXManager and SFXManager.has_method("play_npc_arrive"):
+		SFXManager.play_npc_arrive()
+
 	if active_event:
 		active_event.on_arrive(self)
 
@@ -421,12 +424,15 @@ func receive_item(item_node: Interactable) -> void:
 	if is_correct:
 		var payment: int = GameManager.calculate_completo_payment(patience_ratio, order_req_mojado)
 		GameManager.earn_money(payment, "Completo vendido")
-		SFXManager.play_cash()
 		if correct_order_sound != null and voice_player != null:
 			voice_player.stream = correct_order_sound
 			voice_player.pitch_scale = 1.0
 			voice_player.play()
+		else:
+			SFXManager.play_cash()
 		label.text += "\n+$%s" % GameManager.format_money(payment)
+	else:
+		SFXManager.play_incorrect()
 
 	await get_tree().create_timer(1.2).timeout
 	if is_instance_valid(self):

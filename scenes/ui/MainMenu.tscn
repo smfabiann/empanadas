@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfc7ikk613gly"]
 
 [ext_resource type="Script" uid="uid://cwu55rxllmw6b" path="res://scripts/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="AudioStream" uid="uid://6kqaa0uemkh8" path="res://assets/audio/bleeding_out2.ogg" id="2_2ysvc"]
 [ext_resource type="PackedScene" path="res://scenes/ui/OptionsMenu.tscn" id="2_options"]
 [ext_resource type="PackedScene" uid="uid://bqvjaefj2xe62" path="res://scenes/ui/MenuBackground3D.tscn" id="3_bg3d"]
 
@@ -69,6 +70,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
+menu_music = ExtResource("2_2ysvc")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=869653643]
 layout_mode = 1
@@ -116,7 +118,7 @@ label_settings = SubResource("LabelSettings_2a6q0")
 [node name="VersionLabel" type="Label" parent="TitleContainer/VBoxContainer" unique_id=1409233934]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.72, 0.85, 0.8)
-text = "v0.8 ALPHA"
+text = "BETA 1.0.0"
 label_settings = SubResource("LabelSettings_tem6s")
 
 [node name="ButtonsMargin" type="MarginContainer" parent="." unique_id=1959417727]

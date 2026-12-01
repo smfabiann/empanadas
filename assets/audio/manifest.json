@@ -1,0 +1,453 @@
+{
+  "version": "1.1",
+  "description": "Lista de tareas y mapeo de audios para reemplazar los sonidos procedurales de Godot por assets reales.",
+  "audio_dir": "res://assets/audio/",
+  "items": [
+    {
+      "order": 1,
+      "id": "ambience",
+      "priority": "high",
+      "status": "done",
+      "target": "SFXManager.start_ambience",
+      "used_in": [
+        "scripts/ui/MainMenu.gd",
+        "scripts/Main.gd"
+      ],
+      "description": "Ambiente nocturno en loop (calle lejana, refrigerador/fluorescente, grillos)",
+      "file": "res://assets/audio/luz _florecente.wav",
+      "volume_db": -28.0,
+      "loop": true,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 2,
+      "id": "pickup",
+      "priority": "high",
+      "status": "done",
+      "target": "SFXManager.play_pickup",
+      "used_in": [
+        "scripts/Interactable.gd",
+        "scripts/IngredientStation.gd",
+        "scripts/CompletoItem.gd",
+        "scripts/PoopItem.gd",
+        "scripts/SecurityMonitor.gd",
+        "scripts/map/ToiletDoor.gd"
+      ],
+      "description": "Agarrar/recoger ítems, usar monitor de cámaras o abrir puerta del baño",
+      "file": "res://assets/audio/item-pickup-pop-1-of-3.wav",
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 3,
+      "id": "drop",
+      "priority": "high",
+      "status": "done",
+      "target": "SFXManager.play_drop",
+      "used_in": [
+        "scripts/Interactable.gd",
+        "scripts/IngredientStation.gd",
+        "scripts/map/ChemicalToilet.gd",
+        "scripts/anomalies/cctv/CCTVPatioThiefAnomaly.gd (fallback)"
+      ],
+      "description": "Soltar ítem",
+      "file": "res://assets/audio/plop_comic.ogg",
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 4,
+      "id": "cash",
+      "priority": "high",
+      "status": "done",
+      "target": "SFXManager.play_cash",
+      "used_in": [
+        "scripts/NPC.gd",
+        "scripts/events/static/rappi/RappiEvent.gd"
+      ],
+      "description": "Caja registradora / monedas al cobrar",
+      "file": "res://assets/audio/coins.mp3",
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": "https://freesound.org/people/boynet/sounds/877910/",
+      "license": "CC0"
+    },
+    {
+      "order": 5,
+      "id": "correct",
+      "priority": "high",
+      "status": "pending",
+      "target": "SFXManager.play_correct",
+      "used_in": [
+        "scripts/ui/UI.gd",
+        "scripts/events/static/estafador/ScammerEvent.gd",
+        "scripts/anomalies/Aware.gd",
+        "scripts/anomalies/cctv/CCTVShadowCompanionAnomaly.gd"
+      ],
+      "description": "Pedido correcto / acierto / anomalía superada",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 6,
+      "id": "incorrect",
+      "priority": "high",
+      "status": "done",
+      "target": "SFXManager.play_incorrect",
+      "used_in": [
+        "scripts/NPC.gd",
+        "scripts/events/static/rappi/RappiEvent.gd"
+      ],
+      "description": "Pedido incorrecto / error",
+      "file": "res://assets/audio/wrong-buzzer.wav",
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 7,
+      "id": "npc_arrive",
+      "priority": "high",
+      "status": "pending",
+      "target": "SFXManager.play_npc_arrive",
+      "used_in": [
+        "scripts/NPC.gd"
+      ],
+      "description": "Timbre o aviso de llegada de cliente/NPC",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 8,
+      "id": "dialog_voice_blip",
+      "priority": "high",
+      "status": "pending",
+      "target": "DialogBoxHUD.custom_voice_stream",
+      "used_in": [
+        "scripts/ui/DialogBoxHUD.gd",
+        "scenes/ui/DialogBoxHUD.tscn",
+        "scenes/ui/NPCDialog3D.tscn"
+      ],
+      "description": "Blip de voz al escribir texto en diálogos de NPC",
+      "file": null,
+      "volume_db": 0.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 9,
+      "id": "tense_anger",
+      "priority": "medium_high",
+      "status": "pending",
+      "target": "SFXManager.play_tense_anger",
+      "used_in": [
+        "scripts/anomalies/Aware.gd",
+        "scripts/anomalies/GlitchSpriteAnomaly.gd",
+        "scripts/anomalies/cctv/CCTVNightEntityAnomaly.gd",
+        "scripts/anomalies/cctv/CCTVShadowCompanionAnomaly.gd",
+        "scripts/events/static/RobberNPC.gd"
+      ],
+      "description": "Sonido de tensión/glitch para anomalías y asaltante",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 10,
+      "id": "alien_suspense",
+      "priority": "medium_high",
+      "status": "pending",
+      "target": "SFXManager.play_alien_suspense / Aware.suspense_audio",
+      "used_in": [
+        "scripts/anomalies/Aware.gd",
+        "scripts/anomalies/cctv/CCTVShadowCompanionAnomaly.gd",
+        "scripts/events/static/ufo/UfoNPC.gd"
+      ],
+      "description": "Suspenso previo de Aware, ShadowCompanion y evento OVNI",
+      "file": null,
+      "volume_db": -5.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 11,
+      "id": "sonic_boom",
+      "priority": "medium_high",
+      "status": "pending",
+      "target": "SFXManager.play_sonic_boom / Aware.screamer_sound",
+      "used_in": [
+        "scripts/anomalies/Aware.gd",
+        "scripts/events/static/ufo/UfoNPC.gd"
+      ],
+      "description": "Estallido sónico / screamer principal de Aware y llegada OVNI",
+      "file": null,
+      "volume_db": -1.5,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 12,
+      "id": "gunshot",
+      "priority": "medium_high",
+      "status": "pending",
+      "target": "SFXManager.play_gunshot",
+      "used_in": [
+        "scripts/anomalies/Aware.gd",
+        "scripts/anomalies/cctv/CCTVShadowCompanionAnomaly.gd",
+        "scripts/events/static/RobberNPC.gd"
+      ],
+      "description": "Disparo / golpe fuerte en Aware, ShadowCompanion y RobberNPC",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 13,
+      "id": "cosmic_rumble",
+      "priority": "medium_high",
+      "status": "pending",
+      "target": "SFXManager.play_cosmic_rumble",
+      "used_in": [
+        "scripts/events/static/ufo/UfoNPC.gd"
+      ],
+      "description": "Vibración / zumbido cósmico premonitorio antes del OVNI",
+      "file": null,
+      "volume_db": -3.5,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 14,
+      "id": "splash",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_splash",
+      "used_in": [
+        "scripts/IngredientStation.gd"
+      ],
+      "description": "Chapoteo al mojar el pan en la olla",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 15,
+      "id": "combo",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_combo",
+      "used_in": [
+        "scripts/SFXManager.gd (disponible para rachas/combos)"
+      ],
+      "description": "Racha/combo de aciertos",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 16,
+      "id": "npc_timeout",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_npc_timeout",
+      "used_in": [
+        "scripts/NPC.gd",
+        "scripts/events/static/RobberNPC.gd"
+      ],
+      "description": "Cliente se va molesto por esperar demasiado",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 17,
+      "id": "money_lost",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_money_lost",
+      "used_in": [
+        "scripts/events/static/estafador/ScammerEvent.gd"
+      ],
+      "description": "Plata perdida (robo o estafa)",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 18,
+      "id": "moto_horn",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_moto_horn",
+      "used_in": [
+        "scripts/events/static/rappi/RappiEvent.gd"
+      ],
+      "description": "Bocina de moto del Rappi",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 19,
+      "id": "victory",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_victory",
+      "used_in": [
+        "scripts/ui/UI.gd"
+      ],
+      "description": "Victoria / fin de día exitoso",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 20,
+      "id": "game_over",
+      "priority": "medium",
+      "status": "pending",
+      "target": "SFXManager.play_game_over",
+      "used_in": [
+        "scripts/anomalies/Aware.gd",
+        "scripts/anomalies/cctv/CCTVShadowCompanionAnomaly.gd",
+        "scripts/events/static/RobberNPC.gd"
+      ],
+      "description": "Derrota / Game Over",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 21,
+      "id": "fart",
+      "priority": "low",
+      "status": "pending",
+      "target": "SFXManager.play_fart",
+      "used_in": [
+        "scripts/map/ChemicalToilet.gd"
+      ],
+      "description": "Sonido del baño químico",
+      "file": null,
+      "volume_db": 1.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 22,
+      "id": "npc_death",
+      "priority": "low",
+      "status": "pending",
+      "target": "SFXManager.play_npc_death",
+      "used_in": [
+        "scripts/NPC.gd"
+      ],
+      "description": "Muerte del NPC al comer caca",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 23,
+      "id": "interact_bed",
+      "priority": "low",
+      "status": "pending",
+      "target": "SFXManager.play_interact",
+      "used_in": [
+        "scripts/BedInteraction.gd"
+      ],
+      "description": "Opcional: sonido al acostarse en la cama",
+      "file": null,
+      "volume_db": -6.0,
+      "loop": false,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 24,
+      "id": "main_menu_music",
+      "priority": "medium",
+      "status": "pending",
+      "target": "scenes/ui/MainMenu.tscn (menu_music)",
+      "used_in": [
+        "scripts/ui/MainMenu.gd",
+        "scenes/ui/MainMenu.tscn"
+      ],
+      "description": "Música exclusiva del menú principal (se detiene al presionar Jugar)",
+      "file": null,
+      "volume_db": -8.0,
+      "loop": true,
+      "source_url": null,
+      "license": null
+    },
+    {
+      "order": 24,
+      "id": "npc_coins",
+      "priority": "done",
+      "status": "done",
+      "target": "scenes/NPC.tscn (VoicePlayer)",
+      "used_in": [
+        "scenes/NPC.tscn"
+      ],
+      "description": "Sonido de interacción/voz del NPC",
+      "file": "res://assets/audio/coins.mp3",
+      "volume_db": 0.0,
+      "loop": false,
+      "source_url": "https://freesound.org/people/boynet/sounds/877910/",
+      "license": "CC0"
+    },
+    {
+      "order": 25,
+      "id": "patio_thief_forcing",
+      "priority": "done",
+      "status": "done",
+      "target": "scenes/anomalies/CCTVPatioThief.tscn (forcing_sound)",
+      "used_in": [
+        "scenes/anomalies/CCTVPatioThief.tscn",
+        "scripts/anomalies/cctv/CCTVPatioThiefAnomaly.gd"
+      ],
+      "description": "Forcejeo de puerta trasera por el ladrón del patio",
+      "file": "res://assets/audio/locked_door.wav",
+      "volume_db": -20.0,
+      "loop": false,
+      "source_url": "https://freesound.org/people/-+Fugu+-/sounds/829092/",
+      "license": "CC0"
+    }
+  ]
+}

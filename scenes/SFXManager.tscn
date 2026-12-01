@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://744y2ev8girc"]
+
+[ext_resource type="Script" uid="uid://buq8tbwl6uwil" path="res://scripts/SFXManager.gd" id="1_sfx"]
+[ext_resource type="AudioStream" uid="uid://dtia2t4qq428e" path="res://assets/audio/luz _florecente.wav" id="2_5b7i5"]
+[ext_resource type="AudioStream" uid="uid://dpsripdjy3x07" path="res://assets/audio/item-pickup-pop-1-of-3.wav" id="3_f2rft"]
+[ext_resource type="AudioStream" uid="uid://dqaknn8ukx5go" path="res://assets/audio/plop_comic.ogg" id="4_8ac01"]
+[ext_resource type="AudioStream" uid="uid://dqadugirctyg6" path="res://assets/audio/coins.mp3" id="5_coins"]
+[ext_resource type="AudioStream" uid="uid://bkihvw8iumo14" path="res://assets/audio/wrong-buzzer.wav" id="6_sohec"]
+[ext_resource type="AudioStream" uid="uid://bby6s6535idbq" path="res://assets/audio/alo.ogg" id="7_1krv4"]
+
+[node name="SFXManager" type="Node" unique_id=62715058]
+script = ExtResource("1_sfx")
+ambience_sound = ExtResource("2_5b7i5")
+ambience_volume_db = -28.0
+pickup_sound = ExtResource("3_f2rft")
+pickup_combo_reset_sec = 0.2
+drop_sound = ExtResource("4_8ac01")
+cash_sound = ExtResource("5_coins")
+incorrect_sound = ExtResource("6_sohec")
+npc_arrive_sound = ExtResource("7_1krv4")
+npc_arrive_volume_db = -27.0

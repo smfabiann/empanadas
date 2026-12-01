@@ -2,6 +2,14 @@ extends Control
 ## Menú principal del juego con estilo R.E.P.O.
 ## Proporciona navegación al juego, opciones y créditos.
 
+@export_group("Audio")
+## Música exclusiva del menú principal (se detiene al entrar al juego)
+@export var menu_music: AudioStream = null
+## Volumen de la música del menú en dB
+@export_range(-40.0, 6.0, 0.5) var menu_music_volume_db: float = -8.0
+## Si está activo, también reproduce el ambiente nocturno de SFXManager en el menú
+@export var play_ambience_in_menu: bool = true
+
 @onready var buttons_margin: Control = %ButtonsMargin
 @onready var play_button: Button = %PlayButton
 @onready var options_button: Button = %OptionsButton
@@ -11,13 +19,17 @@ extends Control
 @onready var close_credits_button: Button = %CloseCreditsButton
 @onready var options_menu: Control = %OptionsMenu
 
+var _music_player: AudioStreamPlayer = null
+
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-	# Iniciar ambiente sonoro nocturno
-	if SFXManager and SFXManager.has_method("start_ambience"):
+	# Iniciar ambiente sonoro nocturno (si está habilitado para el menú)
+	if play_ambience_in_menu and SFXManager and SFXManager.has_method("start_ambience"):
 		SFXManager.start_ambience()
+
+	_start_menu_music()
 
 	# Conexión de señales de botones principales
 	play_button.pressed.connect(_on_play)
@@ -53,7 +65,25 @@ func _animate_entrance() -> void:
 	tween.tween_property(buttons_margin, "modulate:a", 1.0, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
 
 
+func _start_menu_music() -> void:
+	if menu_music == null:
+		return
+	if menu_music is AudioStreamOggVorbis or menu_music is AudioStreamMP3:
+		menu_music.loop = true
+	if _music_player == null:
+		_music_player = AudioStreamPlayer.new()
+		_music_player.name = "MenuMusicPlayer"
+		_music_player.bus = "Master"
+		add_child(_music_player)
+	_music_player.stream = menu_music
+	_music_player.volume_db = menu_music_volume_db
+	if not _music_player.playing:
+		_music_player.play()
+
+
 func _on_play() -> void:
+	if _music_player and _music_player.playing:
+		_music_player.stop()
 	GameManager.reset_game()
 	GameManager.show_intro = true
 	get_tree().change_scene_to_file("res://scenes/Main.tscn")

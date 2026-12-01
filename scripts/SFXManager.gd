@@ -1,9 +1,58 @@
 extends Node
-## Autoload singleton para efectos de sonido procedurales.
-## Genera tonos simples sin necesidad de archivos de audio externos.
+## Autoload singleton para efectos de sonido.
+## Permite asignar AudioStreams desde el Inspector (scenes/SFXManager.tscn)
+## y usa sonidos procedurales como fallback cuando un slot está vacío.
+
+@export_group("Ambiente")
+## Audio de ambiente nocturno en loop (si está vacío, usa el ambiente procedural)
+@export var ambience_sound: AudioStream = null
+## Volumen por defecto del ambiente nocturno en dB
+@export_range(-40.0, 6.0, 0.5) var ambience_volume_db: float = -20.0
+
+@export_group("Interacción y Cocina")
+## Sonido al recoger/agarrar ítems, usar monitor o abrir puerta del baño
+@export var pickup_sound: AudioStream = null
+## Volumen de pickup_sound en dB
+@export_range(-40.0, 6.0, 0.5) var pickup_volume_db: float = -6.0
+## Tiempo (en segundos) sin recoger ítems para reiniciar el pitch/velocidad del combo
+@export_range(0.2, 3.0, 0.05) var pickup_combo_reset_sec: float = 0.85
+## Incremento de pitch_scale por cada recogida consecutiva (sube tono y velocidad)
+@export_range(0.01, 0.25, 0.01) var pickup_pitch_step: float = 0.08
+## Límite máximo de pitch_scale al spamear recogidas
+@export_range(1.1, 3.0, 0.05) var pickup_max_pitch: float = 1.85
+## Sonido al soltar ítems
+@export var drop_sound: AudioStream = null
+## Volumen de drop_sound en dB
+@export_range(-40.0, 6.0, 0.5) var drop_volume_db: float = -6.0
+
+@export_group("Economía y UI")
+## Caja registradora / sonido al cobrar
+@export var cash_sound: AudioStream = null
+## Volumen de cash_sound en dB
+@export_range(-40.0, 6.0, 0.5) var cash_volume_db: float = -6.0
+## Sonido de pedido incorrecto / error
+@export var incorrect_sound: AudioStream = null
+## Volumen de incorrect_sound en dB
+@export_range(-40.0, 6.0, 0.5) var incorrect_volume_db: float = -6.0
+
+@export_group("NPCs y Eventos")
+## Timbre / aviso cuando llega un cliente al mostrador
+@export var npc_arrive_sound: AudioStream = null
+## Volumen de npc_arrive_sound en dB
+@export_range(-40.0, 6.0, 0.5) var npc_arrive_volume_db: float = -6.0
+
+@export_group("Anomalías y Terror")
+## Sonido de tensión/glitch para anomalías y asaltante
+@export var tense_anger_sound: AudioStream = null
+## Volumen de tense_anger_sound en dB
+@export_range(-40.0, 6.0, 0.5) var tense_anger_volume_db: float = -6.0
 
 var _players: Array[AudioStreamPlayer] = []
 const POOL_SIZE := 6
+
+## Estado del combo de pitch/velocidad al spamear play_pickup
+var _pickup_combo_count: int = 0
+var _pickup_last_time_ms: int = 0
 
 
 ## Reproductor dedicado al ambiente nocturno en loop (no usa el pool de efectos)
@@ -25,6 +74,8 @@ func _ready() -> void:
 
 ## Caja registradora: "ka-ching" al cobrar
 func play_cash() -> void:
+	if _play_stream(cash_sound, cash_volume_db):
+		return
 	_play_sequence([1318.5, 1760.0, 2093.0], 0.05)
 
 
@@ -43,15 +94,20 @@ func play_moto_horn() -> void:
 	_play_sequence([466.2, 466.2, 587.3], 0.11)
 
 
-## Inicia el ambiente nocturno: zumbido del refrigerador/fluorescente, ruido de ciudad lejana y grillos.
-## Se genera una sola vez como AudioStreamWAV en loop (sin archivos externos).
-func start_ambience(volume_db: float = -20.0) -> void:
+## Inicia el ambiente nocturno en loop.
+## Usa `ambience_sound` si está asignado en el Inspector; si no, genera el ambiente procedural.
+func start_ambience(volume_db: float = INF) -> void:
+	var target_volume := ambience_volume_db if is_inf(volume_db) else volume_db
+	var target_stream: AudioStream = ambience_sound if ambience_sound != null else _build_ambience_stream()
+	if target_stream is AudioStreamOggVorbis or target_stream is AudioStreamMP3:
+		target_stream.loop = true
 	if _ambience_player == null:
 		_ambience_player = AudioStreamPlayer.new()
 		_ambience_player.bus = "Master"
 		add_child(_ambience_player)
-		_ambience_player.stream = _build_ambience_stream()
-	_ambience_player.volume_db = volume_db
+	if _ambience_player.stream != target_stream:
+		_ambience_player.stream = target_stream
+	_ambience_player.volume_db = target_volume
 	if not _ambience_player.playing:
 		_ambience_player.play()
 
@@ -122,7 +178,18 @@ func _play_noise_burst(duration: float, amplitude: float) -> void:
 
 
 func play_pickup() -> void:
-	_play_tone(660.0, 0.08)
+	var now_ms := Time.get_ticks_msec()
+	var reset_ms := int(pickup_combo_reset_sec * 1000.0)
+	if _pickup_last_time_ms > 0 and (now_ms - _pickup_last_time_ms) <= reset_ms:
+		_pickup_combo_count += 1
+	else:
+		_pickup_combo_count = 0
+	_pickup_last_time_ms = now_ms
+
+	var pitch_scale := minf(1.0 + float(_pickup_combo_count) * pickup_pitch_step, pickup_max_pitch)
+	if _play_stream(pickup_sound, pickup_volume_db, pitch_scale):
+		return
+	_play_tone(660.0 * pitch_scale, maxf(0.03, 0.08 / pitch_scale))
 
 
 func play_correct() -> void:
@@ -134,6 +201,8 @@ func play_victory() -> void:
 
 
 func play_incorrect() -> void:
+	if _play_stream(incorrect_sound, incorrect_volume_db):
+		return
 	_play_sequence([200.0, 150.0], 0.15)
 
 
@@ -151,6 +220,8 @@ func play_gunshot() -> void:
 
 
 func play_tense_anger() -> void:
+	if _play_stream(tense_anger_sound, tense_anger_volume_db):
+		return
 	_play_sequence([125.0, 105.0, 85.0, 65.0], 0.35)
 
 
@@ -257,6 +328,8 @@ func play_alien_suspense(duration: float = 1.8) -> void:
 
 
 func play_npc_arrive() -> void:
+	if _play_stream(npc_arrive_sound, npc_arrive_volume_db):
+		return
 	_play_sequence([880.0, 1100.0], 0.05)
 
 
@@ -265,6 +338,8 @@ func play_npc_timeout() -> void:
 
 
 func play_drop() -> void:
+	if _play_stream(drop_sound, drop_volume_db):
+		return
 	_play_tone(330.0, 0.06)
 
 
@@ -344,9 +419,24 @@ func _play_sequence(frequencies: Array, note_duration: float) -> void:
 		)
 
 
+func _play_stream(stream: AudioStream, volume_db: float = -6.0, pitch_scale: float = 1.0) -> bool:
+	if stream == null:
+		return false
+	var player := _get_available_player()
+	if player == null:
+		return false
+	player.stream = stream
+	player.volume_db = volume_db
+	player.pitch_scale = pitch_scale
+	player.play()
+	return true
+
+
 func _get_available_player() -> AudioStreamPlayer:
 	for player in _players:
 		if not player.playing:
+			player.pitch_scale = 1.0
 			return player
 	# All busy, return the first one (will restart it)
+	_players[0].pitch_scale = 1.0
 	return _players[0]
